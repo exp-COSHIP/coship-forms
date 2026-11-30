@@ -312,9 +312,9 @@ function pSvcChange(){
   $('pReg').innerHTML=sv==='ca_tier'?Object.keys(TIERS).map(k=>`<option>${k}</option>`).join(''):Object.entries(CA_REG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   $('pRegW').firstChild.textContent=sv==='ca_tier'?'거래처 티어':'출발 권역';
   $('pNote').innerHTML={
-    ca_air:'캐→한 항공 일반: 접수폼과 같은 권역별 운임 + 유류할증료(5kg 이하 $3 ~ 20kg 초과 $15) + 동부 권역 20kg 이상 통관비 $10/박스. 리튬배터리 $10, 대형포장 $30, 1m 초과 $20, 검역 $6 등 부가요금은 별도입니다.',
+    ca_air:'캐→한 항공 일반: 접수폼과 같은 권역별 운임 + 유류할증료(5kg 이하 $3 ~ 20kg 초과 $15) + 동부 권역 20kg 이상 통관비 $10/박스. 리튬배터리 $10, 대형포장 $40, 1m 초과 $20, 검역 $6 등 부가요금은 별도입니다.',
     ca_tier:'사업자 티어(월 50건 이상): 10kg까지 요금표, 10kg 초과는 별도 문의. 합포장비 $3, 검역비·세금은 별도입니다.',
-    ca_maple:'메이플박스 $79 (20kg · 세 변의 합 150cm 미만, 23kg까지 1kg당 $10) · 메이플백 $119 (30kg · 170cm 미만, 30~35kg $50/EA). 기본 2박스부터. 1달 무료보관 후 주당 $10 / $15.',
+    ca_maple:'메이플박스 $79 (20kg · 세 변의 합 150cm 미만, 23kg까지 1kg당 $10) · 메이플백 $139 (30kg · 170cm 미만, 30~35kg $50/EA). 기본 2박스부터. 1달 무료보관 후 주당 $10 / $15.',
     kr_air:'한→캐 항공: 2026.04.13 특별 유류할증료 포함 원화 요금표. 25kg 초과는 별도 문의. 캐나다 도착 후 세금·관세사비는 수취인 부담.',
     kr_maple:'한→캐 메이플박스(2025.09): 메트로 밴쿠버 ₩89,000/박스, 그 외 지역 +₩55,000. 20kg · 150cm 미만, 초과 kg당 ₩10,000(밴쿠버) / ₩20,000(그 외). 관세사 비용 C$20/박스 별도.'}[sv];
   pRender();
@@ -338,7 +338,7 @@ function boxFee(sv,reg,b){
 }
 function mapleUI(){
   const sv=$('pSvc').value;
-  const F=sv==='ca_maple'?[['mb','메이플박스 개수'],['mbo','박스 초과 kg 합계 (20~23kg)'],['mg','메이플백 개수'],['mgo','백 30~35kg 개수'],['mbuy','코쉽 박스 구매 개수 ($5)'],['mlg','대형·특수포장 개수 ($30)'],['mjb','제주 박스 개수 ($20)'],['mjg','제주 백 개수 ($35)']]
+  const F=sv==='ca_maple'?[['mb','메이플박스 개수'],['mbo','박스 초과 kg 합계 (20~23kg)'],['mg','메이플백 개수'],['mgo','백 30~35kg 개수'],['mbuy','코쉽 박스 구매 개수 ($5)'],['mlg','대형·특수포장 개수 ($40)'],['mjb','제주 박스 개수 ($20)'],['mjg','제주 백 개수 ($35)']]
     :[['kb','메이플박스 개수'],['kout','메트로 밴쿠버 외 지역 박스 수'],['ko','초과 kg 합계'],['kbuy','상자 구매 개수 (₩10,000)'],['kjj','제주 픽업 박스 개수 (₩10,000)']];
   if($('pMapleBox').dataset.svc!==sv){$('pMapleBox').dataset.svc=sv;
     $('pMapleBox').innerHTML='<div class="row">'+F.map(([k,l])=>`<label class="f">${l}<input data-m="${k}" inputmode="decimal" placeholder="0"></label>`).join('')+'</div>';
@@ -355,8 +355,8 @@ function pRender(){
   } else {
     mapleUI();
     if(sv==='ca_maple'){const mb=mv('mb'),mg=mv('mg');
-      tot=mb*79+mv('mbo')*10+mg*119+mv('mgo')*50+mv('mbuy')*5+mv('mlg')*30+mv('mjb')*20+mv('mjg')*35;
-      lines=[mb&&`메이플박스 ${mb} × $79`,mv('mbo')&&`박스 초과 ${mv('mbo')}kg × $10`,mg&&`메이플백 ${mg} × $119`,mv('mgo')&&`백 30~35kg ${mv('mgo')} × $50`,mv('mbuy')&&`박스 구매 ${mv('mbuy')} × $5`,mv('mlg')&&`대형포장 ${mv('mlg')} × $30`,mv('mjb')&&`제주 박스 ${mv('mjb')} × $20`,mv('mjg')&&`제주 백 ${mv('mjg')} × $35`].filter(Boolean);
+      tot=mb*79+mv('mbo')*10+mg*139+mv('mgo')*50+mv('mbuy')*5+mv('mlg')*40+mv('mjb')*20+mv('mjg')*35;
+      lines=[mb&&`메이플박스 ${mb} × $79`,mv('mbo')&&`박스 초과 ${mv('mbo')}kg × $10`,mg&&`메이플백 ${mg} × $139`,mv('mgo')&&`백 30~35kg ${mv('mgo')} × $50`,mv('mbuy')&&`박스 구매 ${mv('mbuy')} × $5`,mv('mlg')&&`대형포장 ${mv('mlg')} × $40`,mv('mjb')&&`제주 박스 ${mv('mjb')} × $20`,mv('mjg')&&`제주 백 ${mv('mjg')} × $35`].filter(Boolean);
       if(mb+mg&&mb+mg<2) err='기본 2박스부터 접수 가능합니다';}
     else {cur='krw';const kb=mv('kb'),out=Math.min(mv('kout'),kb);tot=kb*89000+out*55000+mv('ko')*10000+mv('kbuy')*10000+mv('kjj')*10000;
       lines=[kb&&`메이플박스 ${kb} × ₩89,000`,out&&`밴쿠버 외 ${out} × ₩55,000`,mv('ko')&&`초과 ${mv('ko')}kg × ₩10,000 (밴쿠버 외 지역은 ₩20,000 — 직접 확인)`,mv('kbuy')&&`상자 구매 ${mv('kbuy')} × ₩10,000`,mv('kjj')&&`제주 픽업 ${mv('kjj')} × ₩10,000`].filter(Boolean);
